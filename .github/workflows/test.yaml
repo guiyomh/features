@@ -151,3 +151,24 @@ jobs:
 
       - name: "Install '${{ matrix.features }}' twice in '${{ matrix.baseImage }}'"
         run: scripts/test-idempotence.sh ${{ matrix.features }} ${{ matrix.baseImage }}
+
+  # Scenarios combining several features (test/_global): runs on every
+  # workflow run, as it depends on several features at once.
+  test-global:
+    name: "global scenarios (${{ matrix.arch }})"
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - amd64
+          - arm64
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: "Install latest devcontainer CLI"
+        run: npm install -g @devcontainers/cli
+
+      - name: "Run global scenarios"
+        run: devcontainer features test --global-scenarios-only .

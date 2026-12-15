@@ -1,0 +1,22 @@
+{
+    "id": "__ID__",
+    "version": "0.1.0",
+    "name": "__ID__",
+    "description": "Installs __ID__, TODO: one sentence on what it is.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/__ID__",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "__ID__"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "1"
+            ],
+            "default": "latest",
+            "description": "Version of __ID__ to install: 'latest', a major or minor prefix (e.g. '1') or an exact version."
+        }
+    }
+}

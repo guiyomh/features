@@ -1,5 +1,5 @@
 {
-    "image": "mcr.microsoft.com/vscode/devcontainers/javascript-node:0-18",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
     "customizations": {
         "vscode": {
             "settings": {
@@ -18,11 +18,13 @@
         }
     },
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-        "ghcr.io/meaningful-ooo/devcontainer-features/fish": {},
-        "ghcr.io/guiyomh/features/vim": {},
-        "ghcr.io/guiyomh/features/just": {},
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {
+            "moby": false
+        },
+        "ghcr.io/meaningful-ooo/devcontainer-features/fish:2": {},
+        "ghcr.io/guiyomh/features/vim:0": {},
+        "ghcr.io/guiyomh/features/just:0": {},
         "ghcr.io/lukewiwa/features/shellcheck:0": {}
     },
-    "postCreateCommand": "npm install -g @devcontainers/cli && fish -c \"fisher install pure-fish/pure\""
+    "postCreateCommand": "npm install -g @devcontainers/cli@0 && fish -c \"fisher install pure-fish/pure\""
 }
