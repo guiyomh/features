@@ -21,7 +21,8 @@
         "ghcr.io/devcontainers/features/docker-in-docker:2": {},
         "ghcr.io/meaningful-ooo/devcontainer-features/fish": {},
         "ghcr.io/guiyomh/features/vim": {},
-        "ghcr.io/guiyomh/features/just": {}
+        "ghcr.io/guiyomh/features/just": {},
+        "ghcr.io/lukewiwa/features/shellcheck:0": {}
     },
     "postCreateCommand": "npm install -g @devcontainers/cli && fish -c \"fisher install pure-fish/pure\""
 }

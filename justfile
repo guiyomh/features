@@ -10,6 +10,10 @@ default_tag:="debian"
 default:
     @just --list
 
+# lint shell scripts with ShellCheck (same check as CI)
+lint:
+    shellcheck src/*/*.sh test/*/*.sh
+
 # run global test
 global:
     devcontainer features test --global-scenarios-only .
