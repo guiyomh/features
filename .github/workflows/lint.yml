@@ -1,4 +1,4 @@
-name: "Lint shell scripts"
+name: "Lint"
 on:
   push:
     branches:
@@ -7,7 +7,9 @@ on:
     paths:
       - "**.sh"
       - "**/.shellcheckrc"
-      - "scripts/lib/**"
+      - "scripts/**"
+      - "src/*/devcontainer-feature.json"
+      - "README.md"
       - ".github/workflows/lint.yml"
   workflow_dispatch:
 
@@ -39,3 +41,11 @@ jobs:
             done
           done
           exit "${status}"
+
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: "Check that the list of features in README.md is up to date"
+        run: scripts/update-readme.sh --check

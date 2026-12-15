@@ -21,6 +21,10 @@ sync-lib:
 check-lib:
     for dir in src/*/; do for f in install.sh common.sh; do cmp -s "scripts/lib/$f" "$dir$f" || { echo "$dir$f is out of date: run 'just sync-lib'"; exit 1; }; done; done
 
+# regenerate the list of features in README.md from src/*/devcontainer-feature.json
+readme:
+    scripts/update-readme.sh
+
 # create src/<feature> and test/<feature> from templates/, with the shared files
 add feature:
     #!/usr/bin/env bash
