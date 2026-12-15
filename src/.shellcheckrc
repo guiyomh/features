@@ -1,0 +1,3 @@
+# Each install.sh sources the common.sh next to it (copy of scripts/lib/common.sh).
+source-path=SCRIPTDIR
+external-sources=true

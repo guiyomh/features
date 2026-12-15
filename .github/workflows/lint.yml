@@ -7,6 +7,7 @@ on:
     paths:
       - "**.sh"
       - "**/.shellcheckrc"
+      - "scripts/lib/**"
       - ".github/workflows/lint.yml"
   workflow_dispatch:
 
@@ -19,4 +20,20 @@ jobs:
       - name: "Run ShellCheck"
         run: |
           shellcheck --version
-          shellcheck src/*/*.sh test/*/*.sh
+          shellcheck scripts/lib/*.sh src/*/*.sh test/*/*.sh
+
+  check-lib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: "Check that every src/<feature>/common.sh matches scripts/lib/common.sh"
+        run: |
+          status=0
+          for dir in src/*/; do
+            if ! cmp -s scripts/lib/common.sh "${dir}common.sh"; then
+              echo "::error file=${dir}common.sh::Out of date or missing: run 'just sync-lib'"
+              status=1
+            fi
+          done
+          exit "${status}"

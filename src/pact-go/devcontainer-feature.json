@@ -1,6 +1,6 @@
 {
   "id": "pact-go",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "name": "pact-go",
   "description": "Configure Pact, to do contract testing with golang. Checks versions of required Pact CLI tools for used by the library.",
   "options": {

@@ -1,6 +1,6 @@
 {
   "id": "goreleaser",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "name": "goreleaser",
   "description": "Install Goreleaser, to release Go projects as fast and easily as possible!",
   "options": {

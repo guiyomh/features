@@ -1,6 +1,6 @@
 {
   "id": "mage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "mage",
   "description": "a Make/rake-like dev tool using Go",
   "options": {

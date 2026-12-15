@@ -1,6 +1,6 @@
 {
   "id": "golangci-lint",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "name": "golangci-lint",
   "description": "Install a fast Go linters",
   "options": {

@@ -1,6 +1,6 @@
 {
   "id": "gomarkdoc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "gomarkdoc",
   "description": " formats documentation for one or more packages as markdown.",
   "options": {

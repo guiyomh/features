@@ -12,7 +12,15 @@ default:
 
 # lint shell scripts with ShellCheck (same check as CI)
 lint:
-    shellcheck src/*/*.sh test/*/*.sh
+    shellcheck scripts/lib/*.sh src/*/*.sh test/*/*.sh
+
+# copy scripts/lib/common.sh into every feature folder
+sync-lib:
+    for dir in src/*/; do cp scripts/lib/common.sh "$dir/common.sh"; done
+
+# fail if a feature's common.sh differs from scripts/lib/common.sh
+check-lib:
+    for dir in src/*/; do cmp -s scripts/lib/common.sh "$dir/common.sh" || { echo "$dir/common.sh is out of date: run 'just sync-lib'"; exit 1; }; done
 
 # run global test
 global:
