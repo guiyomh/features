@@ -1,0 +1,28 @@
+{
+    "id": "fish",
+    "version": "0.2.0",
+    "name": "fish (deprecated)",
+    "description": "Deprecated: use ghcr.io/meaningful-ooo/devcontainer-features/fish:2 instead. Installs the fish shell, Fisher and, optionally, the Pure prompt.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/fish",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "fish",
+        "shell",
+        "deprecated"
+    ],
+    "deprecated": true,
+    "options": {
+        "pure": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install Pure, a minimal and fast fish prompt."
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "fish"
+            }
+        }
+    }
+}
