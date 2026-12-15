@@ -1,7 +1,7 @@
 
 # gotestsum (gotestsum)
 
-Install a pretty test runner
+Installs gotestsum, a 'go test' runner with readable output and JUnit XML reports.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ Install a pretty test runner
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a gotestsum version to install | string | latest |
+| version | Version of gotestsum to install: 'latest', a major or minor prefix (e.g. '1') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 

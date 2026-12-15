@@ -1,7 +1,7 @@
 
 # gomarkdoc (gomarkdoc)
 
- formats documentation for one or more packages as markdown.
+Installs gomarkdoc, which generates Markdown documentation from Go code.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a gomarkdoc version to install | string | latest |
+| version | Version of gomarkdoc to install: 'latest', a major or minor prefix (e.g. '1') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 

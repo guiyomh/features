@@ -1,7 +1,7 @@
 
 # pact-go (pact-go)
 
-Configure Pact, to do contract testing with golang. Checks versions of required Pact CLI tools for used by the library.
+Installs pact-go, for consumer-driven contract testing in Go with Pact, and the Pact FFI library it needs.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ Configure Pact, to do contract testing with golang. Checks versions of required 
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a pact-go version to install | string | 2.0.0-beta.10 |
+| version | Version of pact-go to install: 'latest', a major or minor prefix (e.g. '2') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 

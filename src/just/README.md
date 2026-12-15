@@ -1,7 +1,7 @@
 
 # just (just)
 
-Installs just, just is a handy way to save and run project-specific commands on justfile.
+Installs just, a handy way to save and run project-specific commands from a justfile, with its shell completions and, optionally, its language server.
 
 ## Example Usage
 
@@ -11,22 +11,12 @@ Installs just, just is a handy way to save and run project-specific commands on 
 }
 ```
 
-To install just LSP:
-
-```json
-"features": {
-    "ghcr.io/guiyomh/features/just:0": {
-        "lspVersion": "latest"
-    }
-}
-```
-
 ## Options
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select version of just. | string | latest |
-| lspVersion | Install just-lsp, a language server for just. Set to `false` to skip, `latest` for the newest release, or a specific version number. | string | false |
+| version | Version of just to install: 'latest', a major or minor prefix (e.g. '1') or an exact version. | string | latest |
+| lspVersion | Install just-lsp, a language server for just: 'false' to skip, 'latest', a prefix or an exact version. | string | false |
 
 <!-- markdownlint-disable MD041 -->
 
@@ -37,7 +27,6 @@ To install just LSP:
 ## References
 
 - just: <https://just.systems>
-- just-lsp: <https://github.com/terror/just-lsp>
 
 
 ---
