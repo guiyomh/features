@@ -29,7 +29,7 @@ jobs:
       features: ${{ steps.list.outputs.features }}
       scenarios: ${{ steps.list.outputs.scenarios }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -103,7 +103,7 @@ jobs:
           - ubuntu:noble
           - ubuntu:jammy
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: "Install latest devcontainer CLI"
         run: npm install -g @devcontainers/cli
@@ -125,7 +125,7 @@ jobs:
           - amd64
           - arm64
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: "Install latest devcontainer CLI"
         run: npm install -g @devcontainers/cli
@@ -147,7 +147,7 @@ jobs:
           - debian:stable-slim
           - alpine:latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: "Install '${{ matrix.features }}' twice in '${{ matrix.baseImage }}'"
         run: scripts/test-idempotence.sh ${{ matrix.features }} ${{ matrix.baseImage }}
@@ -165,7 +165,7 @@ jobs:
           - amd64
           - arm64
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: "Install latest devcontainer CLI"
         run: npm install -g @devcontainers/cli
