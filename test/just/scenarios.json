@@ -1,0 +1,6 @@
+{
+  "lsp_latest_debian": { "image": "mcr.microsoft.com/devcontainers/base:debian", "features": { "just": { "lspVersion": "latest" } } },
+  "lsp_latest_ubuntu": { "image": "mcr.microsoft.com/devcontainers/base:ubuntu", "features": { "just": { "lspVersion": "latest" } } },
+  "lsp_pinned": { "image": "mcr.microsoft.com/devcontainers/base:debian", "features": { "just": { "lspVersion": "0.4.2" } } },
+  "lsp_default_off": { "image": "mcr.microsoft.com/devcontainers/base:debian", "features": { "just": {} } }
+}
