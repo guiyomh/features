@@ -1,7 +1,7 @@
 
 # golangci-lint (golangci-lint)
 
-Install a fast Go linters
+Installs golangci-lint, a fast linters runner for Go, and configures the VS Code Go extension to use it.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ Install a fast Go linters
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a golangci-lint version to install | string | latest |
+| version | Version of golangci-lint to install: 'latest', a major or minor prefix (e.g. '2') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 
@@ -23,9 +23,16 @@ Install a fast Go linters
 
 `linux/amd64` and `linux/arm64` platforms `debian`, `ubuntu` and `alpine`.
 
+## VS Code settings
+
+The feature sets `go.lintTool` to `golangci-lint` and `go.lintFlags` to `["--fast-only"]`,
+the flags of golangci-lint v2 (the default `latest` version). If you install v1
+(`"version": "1"`), override `go.lintFlags` with `["--fast"]` in your `devcontainer.json`:
+v1 does not know `--fast-only`, and v2 no longer has `--fast`.
+
 ## References
 
-- just: <https://golangci-lint.run/>
+- golangci-lint: <https://golangci-lint.run/>
 
 
 ---

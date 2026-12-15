@@ -1,7 +1,7 @@
 
-# goreleaser (goreleaser)
+# GoReleaser (goreleaser)
 
-Install Goreleaser, to release Go projects as fast and easily as possible!
+Installs GoReleaser, to build and release Go projects.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ Install Goreleaser, to release Go projects as fast and easily as possible!
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a goreleaser version to install | string | latest |
+| version | Version of GoReleaser to install: 'latest', a major or minor prefix (e.g. '2') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 

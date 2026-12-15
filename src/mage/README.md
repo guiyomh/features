@@ -1,7 +1,7 @@
 
-# mage (mage)
+# Mage (mage)
 
-a Make/rake-like dev tool using Go
+Installs Mage, a Make/rake-like build tool using Go.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ a Make/rake-like dev tool using Go
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| version | Select or enter a mage version to install | string | latest |
+| version | Version of Mage to install: 'latest', a major or minor prefix (e.g. '1') or an exact version. | string | latest |
 
 <!-- markdownlint-disable MD041 -->
 
