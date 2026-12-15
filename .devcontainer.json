@@ -18,7 +18,7 @@
         }
     },
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:2": {
+        "ghcr.io/devcontainers/features/docker-in-docker:4": {
             "moby": false
         },
         "ghcr.io/meaningful-ooo/devcontainer-features/fish:2": {},
