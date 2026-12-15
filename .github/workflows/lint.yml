@@ -20,20 +20,22 @@ jobs:
       - name: "Run ShellCheck"
         run: |
           shellcheck --version
-          shellcheck scripts/lib/*.sh src/*/*.sh test/*/*.sh
+          shellcheck scripts/*.sh scripts/lib/*.sh src/*/*.sh test/*/*.sh
 
   check-lib:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
 
-      - name: "Check that every src/<feature>/common.sh matches scripts/lib/common.sh"
+      - name: "Check that src/<feature>/install.sh and common.sh match scripts/lib/"
         run: |
           status=0
           for dir in src/*/; do
-            if ! cmp -s scripts/lib/common.sh "${dir}common.sh"; then
-              echo "::error file=${dir}common.sh::Out of date or missing: run 'just sync-lib'"
-              status=1
-            fi
+            for file in install.sh common.sh; do
+              if ! cmp -s "scripts/lib/${file}" "${dir}${file}"; then
+                echo "::error file=${dir}${file}::Out of date or missing: run 'just sync-lib'"
+                status=1
+              fi
+            done
           done
           exit "${status}"

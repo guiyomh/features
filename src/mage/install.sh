@@ -1,26 +1,22 @@
-#!/usr/bin/env bash
-set -eo pipefail
+#!/bin/sh
+# Entry point of every feature: makes sure bash is available, then runs main.sh
+# with it. Bare images such as alpine do not ship bash, and main.sh needs it.
+#
+# Source of truth: scripts/lib/install.sh. Every src/<feature>/install.sh is a
+# copy made by `just sync-lib`; CI fails if a copy differs from the source.
+# Put the feature's own logic in src/<feature>/main.sh.
+set -e
 
-FEATURE_ID="mage"
-# shellcheck source=common.sh
-. "$(dirname "$0")/common.sh"
+cd "$(dirname "$0")"
 
-require_root
-load_os
-detect_arch
+if ! command -v bash >/dev/null 2>&1; then
+    if command -v apk >/dev/null 2>&1; then
+        echo "bash not found: installing it with apk..."
+        apk add --no-cache bash
+    else
+        echo "(!) bash is required to install this feature, and no known package manager was found to install it." >&2
+        exit 1
+    fi
+fi
 
-VERSION=${VERSION:-"latest"}
-resolve_version VERSION magefile/mage
-
-case "${ARCH}" in
-    amd64) asset_arch="64bit" ;;
-    arm64) asset_arch="ARM64" ;;
-esac
-install_from_tarball \
-    "https://github.com/magefile/mage/releases/download/v${VERSION}/mage_${VERSION}_Linux-${asset_arch}.tar.gz" \
-    "mage"
-
-mage -version
-
-cleanup
-log "Done!"
+exec bash ./main.sh "$@"

@@ -1,54 +1,18 @@
-#!/usr/bin/env bash
+#!/bin/bash
 
 set -e
 
-apt_get_update() {
-  case "${ID}" in
-    debian|ubuntu)
-      if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-        echo "Running apt-get update..."
-        apt-get update -y
-      fi
-    ;;
-  esac
-}
-
-# Checks if packages are installed and installs them if not
-check_packages() {
-  case "${ID}" in
-    debian|ubuntu)
-      if ! dpkg -s "$@" >/dev/null 2>&1; then
-        apt_get_update
-        apt-get -y install --no-install-recommends "$@"
-      fi
-    ;;
-    alpine)
-      if ! apk -e info "$@" >/dev/null 2>&1; then
-        apk add --no-cache "$@"
-      fi
-    ;;
-  esac
-}
-
-cleanup() {
-case "${ID}" in
-    debian|ubuntu)
-      rm -rf /var/lib/apt/lists/*
-    ;;
-  esac
-}
-
-# Clean up
-cleanup
-
-check_packages git
-LATEST_VERSION="$(git ls-remote --tags https://github.com/casey/just | grep -oP "[0-9]+\\.[0-9]+\\.[0-9]+" | sort -V | tail -n 1)"
+# git is present: the feature installs it to resolve versions
+LATEST_VERSION="$(git ls-remote --tags --refs https://github.com/casey/just \
+    | sed -nE 's#.*refs/tags/([0-9]+\.[0-9]+\.[0-9]+)$#\1#p' \
+    | sort -t. -k1,1nr -k2,2nr -k3,3nr | sed -n 1p)"
 
 # shellcheck source=/dev/null
 source dev-container-features-test-lib
 
-# Feature-specific tests
-check "version" just --version | grep "$LATEST_VERSION"
+check "version" bash -c "just --version | grep -F '${LATEST_VERSION}'"
+check "bash completion" test -s /usr/share/bash-completion/completions/just
+check "zsh completion" test -s /usr/local/share/zsh/site-functions/_just
+check "fish completion" test -s /usr/share/fish/vendor_completions.d/just.fish
 
-# Report result
 reportResults

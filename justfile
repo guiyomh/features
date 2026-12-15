@@ -12,15 +12,19 @@ default:
 
 # lint shell scripts with ShellCheck (same check as CI)
 lint:
-    shellcheck scripts/lib/*.sh src/*/*.sh test/*/*.sh
+    shellcheck scripts/*.sh scripts/lib/*.sh src/*/*.sh test/*/*.sh
 
-# copy scripts/lib/common.sh into every feature folder
+# copy the shared files (scripts/lib/install.sh and common.sh) into every feature folder
 sync-lib:
-    for dir in src/*/; do cp scripts/lib/common.sh "$dir/common.sh"; done
+    for dir in src/*/; do cp scripts/lib/install.sh scripts/lib/common.sh "$dir"; done
 
-# fail if a feature's common.sh differs from scripts/lib/common.sh
+# fail if a feature's install.sh or common.sh differs from scripts/lib/
 check-lib:
-    for dir in src/*/; do cmp -s scripts/lib/common.sh "$dir/common.sh" || { echo "$dir/common.sh is out of date: run 'just sync-lib'"; exit 1; }; done
+    for dir in src/*/; do for f in install.sh common.sh; do cmp -s "scripts/lib/$f" "$dir$f" || { echo "$dir$f is out of date: run 'just sync-lib'"; exit 1; }; done; done
+
+# install a feature twice in the same container (must succeed and leave rc files unchanged)
+test-idempotence feature image="debian:stable-slim":
+    scripts/test-idempotence.sh {{feature}} {{image}}
 
 # run global test
 global:

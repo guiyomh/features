@@ -6,7 +6,7 @@
 # files inside a feature folder are published with it). Edit the source, then
 # run `just sync-lib`; CI fails if a copy differs from the source.
 #
-# Usage, at the top of install.sh:
+# Usage, at the top of main.sh (install.sh is a shared bootstrap that runs it):
 #   set -eo pipefail
 #   FEATURE_ID="<id>"
 #   . "$(dirname "$0")/common.sh"
