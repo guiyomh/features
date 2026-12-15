@@ -1,69 +1,22 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# Entry point of every feature: makes sure bash is available, then runs main.sh
+# with it. Bare images such as alpine do not ship bash, and main.sh needs it.
+#
+# Source of truth: scripts/lib/install.sh. Every src/<feature>/install.sh is a
+# copy made by `just sync-lib`; CI fails if a copy differs from the source.
+# Put the feature's own logic in src/<feature>/main.sh.
+set -e
 
-echo "Activating pact-go ..."
+cd "$(dirname "$0")"
 
-if [ "$(id -u)" -ne 0 ]; then
-    echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
-    exit 1
+if ! command -v bash >/dev/null 2>&1; then
+    if command -v apk >/dev/null 2>&1; then
+        echo "bash not found: installing it with apk..."
+        apk add --no-cache bash
+    else
+        echo "(!) bash is required to install this feature, and no known package manager was found to install it." >&2
+        exit 1
+    fi
 fi
 
-PACTGO_VERSION=${VERSION:-"2.0.0-beta.10"}
-
-export DEBIAN_FRONTEND=noninteractive
-
-# shellcheck source=/dev/null
-source /etc/os-release
-
-# Clean up
-cleanup() {
-case "${ID}" in
-    debian|ubuntu)
-      rm -rf /var/lib/apt/lists/*
-    ;;
-  esac
-}
-
-apt_get_update() {
-  case "${ID}" in
-    debian|ubuntu)
-      if [ "$(find /var/lib/apt/lists/* | wc -l)" = "0" ]; then
-        echo "Running apt-get update..."
-        apt-get update -y
-      fi
-    ;;
-  esac
-}
-
-# Checks if packages are installed and installs them if not
-check_packages() {
-  case "${ID}" in
-    debian|ubuntu)
-      if ! dpkg -s "$@" >/dev/null 2>&1; then
-        apt_get_update
-        apt-get -y install --no-install-recommends "$@"
-      fi
-    ;;
-    alpine)
-      if ! apk -e info "$@" >/dev/null 2>&1; then
-        apk add --no-cache "$@"
-      fi
-    ;;
-  esac
-}
-
-echo "Installing pact-go..."
-
-# Install dependencies if missing
-check_packages curl ca-certificates
-
-curl -sL -o /tmp/pact-go.tar.gz "https://github.com/pact-foundation/pact-go/releases/download/v${PACTGO_VERSION}/pact-go_${PACTGO_VERSION}_linux_amd64.tar.gz"
-tar xzf /tmp/pact-go.tar.gz pact-go
-mv pact-go /usr/local/bin/pact-go
-rm /tmp/pact-go.tar.gz
-
-pact-go -l DEBUG install
-chmod 0755 /usr/local/lib/libpact_ffi.so
-
-cleanup
-
-echo "Done!"
+exec bash ./main.sh "$@"

@@ -1,79 +1,40 @@
 {
-  "id": "golangci-lint",
-  "version": "0.1.2",
-  "name": "golangci-lint",
-  "description": "Install a fast Go linters",
-  "options": {
-    "version": {
-      "type": "string",
-      "proposals": [
-        "latest",
-        "v1.63.4",
-        "v1.63.3",
-        "v1.63.2",
-        "v1.63.1",
-        "v1.63.0",
-        "v1.62.2",
-        "v1.62.1",
-        "v1.62.0",
-        "v1.61.0",
-        "v1.60.3",
-        "v1.60.2",
-        "v1.60.1",
-        "v1.60.0",
-        "v1.59.1",
-        "v1.59.0",
-        "v1.58.2",
-        "v1.58.1",
-        "v1.58.0",
-        "v1.57.2",
-        "v1.57.1",
-        "v1.57.0",
-        "v1.56.2",
-        "v1.56.1",
-        "v1.56.0",
-        "v1.55.2",
-        "v1.55.1",
-        "v1.55.0",
-        "v1.54.2",
-        "v1.54.1",
-        "v1.54.0",
-        "v1.53.3",
-        "v1.53.2",
-        "v1.53.1",
-        "v1.53.0",
-        "v1.52.2",
-        "v1.52.1",
-        "v1.52.0",
-        "v1.51.2",
-        "v1.51.1",
-        "v1.51.0",
-        "v1.50.1",
-        "v1.49.0",
-        "v1.48.0",
-        "v1.47.3",
-        "v1.46.2",
-        "v1.45.2",
-        "v1.44.2",
-        "v1.43.0",
-        "v1.42.1",
-        "v1.41.1"
-      ],
-      "default": "latest",
-      "description": "Select or enter a golangci-lint version to install"
-    }
-  },
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "go.lintTool": "golangci-lint",
-        "go.lintFlags": [
-          "--fast"
-        ]
-      }
-    }
-  },
-  "installsAfter": [
-    "ghcr.io/devcontainers/features/go"
-  ]
+    "id": "golangci-lint",
+    "version": "0.2.0",
+    "name": "golangci-lint",
+    "description": "Installs golangci-lint, a fast linters runner for Go, and configures the VS Code Go extension to use it.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/golangci-lint",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "go",
+        "golang",
+        "lint",
+        "linter",
+        "golangci-lint"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "2",
+                "1"
+            ],
+            "default": "latest",
+            "description": "Version of golangci-lint to install: 'latest', a major or minor prefix (e.g. '2') or an exact version."
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "go.lintTool": "golangci-lint",
+                "go.lintFlags": [
+                    "--fast-only"
+                ]
+            }
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/go"
+    ]
 }

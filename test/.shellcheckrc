@@ -1,0 +1,3 @@
+# Test scripts source dev-container-features-test-lib, which the devcontainer CLI
+# injects at test time: it is not in the repo, so ShellCheck cannot follow it.
+disable=SC1091

@@ -1,0 +1,4 @@
+# Lockfile written by local dev container builds: like the other feature
+# repositories, the dev container tracks the major versions of .devcontainer.json
+# (kept up to date by Dependabot) rather than pinned digests.
+.devcontainer-lock.json

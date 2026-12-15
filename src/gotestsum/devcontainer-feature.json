@@ -1,22 +1,29 @@
 {
-  "id": "gotestsum",
-  "version": "0.1.1",
-  "name": "gotestsum",
-  "description": "Install a pretty test runner",
-  "options": {
-    "version": {
-      "type": "string",
-      "proposals": [
-        "latest",
-        "v1.8.2",
-        "v1.7.0",
-        "v1.6.4"
-      ],
-      "default": "latest",
-      "description": "Select or enter a gotestsum version to install"
-    }
-  },
-  "installsAfter": [
-    "ghcr.io/devcontainers/features/go"
-  ]
+    "id": "gotestsum",
+    "version": "0.2.0",
+    "name": "gotestsum",
+    "description": "Installs gotestsum, a 'go test' runner with readable output and JUnit XML reports.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/gotestsum",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "go",
+        "golang",
+        "test",
+        "junit",
+        "gotestsum"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "1"
+            ],
+            "default": "latest",
+            "description": "Version of gotestsum to install: 'latest', a major or minor prefix (e.g. '1') or an exact version."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/go"
+    ]
 }

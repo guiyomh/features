@@ -1,0 +1,6 @@
+# Each src/<feature>/main.sh sources the common.sh next to it (copy of
+# scripts/lib/common.sh). This file lives at the root, not in src/: the
+# devcontainers action treats every entry of src/ as a feature.
+# test/ has its own .shellcheckrc.
+source-path=SCRIPTDIR
+external-sources=true

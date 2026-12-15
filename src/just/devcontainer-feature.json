@@ -1,9 +1,17 @@
 {
-    "name": "just",
     "id": "just",
-    "version": "0.2.1",
-    "description": "Installs just, just is a handy way to save and run project-specific commands on justfile.",
+    "version": "0.2.2",
+    "name": "just",
+    "description": "Installs just, a handy way to save and run project-specific commands from a justfile, with its shell completions and, optionally, its language server.",
     "documentationURL": "https://github.com/guiyomh/features/tree/main/src/just",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "just",
+        "justfile",
+        "task runner",
+        "command runner",
+        "lsp"
+    ],
     "options": {
         "version": {
             "type": "string",
@@ -12,17 +20,17 @@
                 "1"
             ],
             "default": "latest",
-            "description": "Select version of just."
+            "description": "Version of just to install: 'latest', a major or minor prefix (e.g. '1') or an exact version."
         },
         "lspVersion": {
             "type": "string",
             "proposals": [
                 "false",
                 "latest",
-                "0.4.2"
+                "0"
             ],
             "default": "false",
-            "description": "Install just-lsp, a language server for just. Set to 'false' to skip, 'latest' for the newest release, or a specific version number."
+            "description": "Install just-lsp, a language server for just: 'false' to skip, 'latest', a prefix or an exact version."
         }
     },
     "installsAfter": [
