@@ -88,7 +88,17 @@ find_version_from_git_tags() {
         fi
     fi
     if [ -z "${!variable_name}" ] || ! echo "${version_list}" | grep "^${!variable_name//./\\.}$" >/dev/null 2>&1; then
-        echo -e "Invalid ${variable_name} value: ${requested_version}\nValid values:\n${version_list}" >&2
+        echo "(!) Invalid ${variable_name} value: '${requested_version}'" >&2
+        echo "Use 'latest', a major/minor prefix (e.g. '1' or '1.40') or an exact version." >&2
+        echo "Most recent valid values:" >&2
+        echo "${version_list}" | head -n 10 | sed 's/^/  /' >&2
+        if [ "${variable_name}" = "JUST_VERSION" ]; then
+            echo "" >&2
+            echo "Hint: in devcontainer.json, a string value sets the version of just itself, not of the feature:" >&2
+            echo "  \"ghcr.io/guiyomh/features/just\": \"1.40.0\"   -> installs just 1.40.0" >&2
+            echo "To pin the feature version, put it in the reference and pass options as an object:" >&2
+            echo "  \"ghcr.io/guiyomh/features/just:0\": { \"version\": \"latest\" }" >&2
+        fi
         exit 1
     fi
     echo "${variable_name}=${!variable_name}"
