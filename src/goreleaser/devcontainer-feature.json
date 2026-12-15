@@ -1,24 +1,29 @@
 {
-  "id": "goreleaser",
-  "version": "0.2.0",
-  "name": "goreleaser",
-  "description": "Install Goreleaser, to release Go projects as fast and easily as possible!",
-  "options": {
-    "version": {
-      "type": "string",
-      "proposals": [
-        "latest",
-        "v1.12.3",
-        "v1.11.2",
-        "v1.10.3",
-        "v1.9.2",
-        "v1.8.3"
-      ],
-      "default": "latest",
-      "description": "Select or enter a goreleaser version to install"
-    }
-  },
-  "installsAfter": [
-    "ghcr.io/devcontainers/features/go"
-  ]
+    "id": "goreleaser",
+    "version": "0.2.0",
+    "name": "GoReleaser",
+    "description": "Installs GoReleaser, to build and release Go projects.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/goreleaser",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "go",
+        "golang",
+        "release",
+        "goreleaser"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "2",
+                "1"
+            ],
+            "default": "latest",
+            "description": "Version of GoReleaser to install: 'latest', a major or minor prefix (e.g. '2') or an exact version."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/go"
+    ]
 }

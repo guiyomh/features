@@ -1,6 +1,12 @@
 {
     "id": "vim",
     "version": "0.0.2",
-    "name": "vim",
-    "description":"Install the vim editor"
+    "name": "Vim",
+    "description": "Installs the Vim editor from the distribution packages.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/vim",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "vim",
+        "editor"
+    ]
 }

@@ -9,7 +9,7 @@ require_root
 load_os
 detect_arch
 
-VERSION=${VERSION:-"2.0.0-beta.10"}
+VERSION=${VERSION:-"latest"}
 resolve_version VERSION pact-foundation/pact-go
 
 install_from_tarball \

@@ -1,22 +1,29 @@
 {
-  "id": "mage",
-  "version": "0.2.0",
-  "name": "mage",
-  "description": "a Make/rake-like dev tool using Go",
-  "options": {
-    "version": {
-      "type": "string",
-      "proposals": [
-        "latest",
-        "1.14.0",
-        "1.13.0",
-        "1.12.1"
-      ],
-      "default": "latest",
-      "description": "Select or enter a mage version to install"
-    }
-  },
-  "installsAfter": [
-    "ghcr.io/devcontainers/features/go"
-  ]
+    "id": "mage",
+    "version": "0.2.0",
+    "name": "Mage",
+    "description": "Installs Mage, a Make/rake-like build tool using Go.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/mage",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "go",
+        "golang",
+        "build",
+        "make",
+        "mage"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "1"
+            ],
+            "default": "latest",
+            "description": "Version of Mage to install: 'latest', a major or minor prefix (e.g. '1') or an exact version."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/go"
+    ]
 }

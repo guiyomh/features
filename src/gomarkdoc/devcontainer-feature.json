@@ -1,22 +1,30 @@
 {
-  "id": "gomarkdoc",
-  "version": "0.2.0",
-  "name": "gomarkdoc",
-  "description": " formats documentation for one or more packages as markdown.",
-  "options": {
-    "version": {
-      "type": "string",
-      "proposals": [
-        "latest",
-        "0.4.1",
-        "0.4.0",
-        "0.3.2"
-      ],
-      "default": "latest",
-      "description": "Select or enter a gomarkdoc version to install"
-    }
-  },
-  "installsAfter": [
-    "ghcr.io/devcontainers/features/go"
-  ]
+    "id": "gomarkdoc",
+    "version": "0.2.0",
+    "name": "gomarkdoc",
+    "description": "Installs gomarkdoc, which generates Markdown documentation from Go code.",
+    "documentationURL": "https://github.com/guiyomh/features/tree/main/src/gomarkdoc",
+    "licenseURL": "https://github.com/guiyomh/features/blob/main/LICENSE",
+    "keywords": [
+        "go",
+        "golang",
+        "documentation",
+        "markdown",
+        "gomarkdoc"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "1",
+                "0.4"
+            ],
+            "default": "latest",
+            "description": "Version of gomarkdoc to install: 'latest', a major or minor prefix (e.g. '1') or an exact version."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/go"
+    ]
 }

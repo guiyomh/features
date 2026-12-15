@@ -131,7 +131,10 @@ resolve_version() {
     local resolved=""
     if [ "${requested}" = "latest" ]; then
         resolved="$(echo "${stable}" | sed -n 1p)"
-    elif echo "${tags}" | grep -qxF "${requested}"; then
+    elif [[ "${requested}" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] && echo "${tags}" | grep -qxF "${requested}"; then
+        # Exact match only for full versions: some repositories also have
+        # moving major tags (golangci-lint has "v1"), which must not win over
+        # the prefix search below.
         resolved="${requested}"
     else
         resolved="$(echo "${stable}" | grep -E -m 1 "^${requested//./\\.}(\\.|$)" || true)"
